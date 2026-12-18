@@ -13,14 +13,14 @@ header *{white-space:nowrap}header a{color:#fff;text-decoration:none}
 .tog{display:flex;gap:16px;align-items:center}
 .tog button{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.14em;color:#777}
 .tog button.on{color:#fff}#save{color:#aaa;margin-left:6px}
-.list{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:8px 12px 60px}
-.av{aspect-ratio:var(--w)/var(--h);max-height:92vh;background:#000;overflow:hidden;border-radius:4px;position:relative}
+.list{width:100%;display:flex;flex-direction:column;gap:8px;padding:0 0 60px}
+.av{width:100%;aspect-ratio:var(--w)/var(--h);background:#000;overflow:hidden;position:relative}
 .av video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-body.long .list{max-width:520px;gap:0;padding-top:0}
+body.long .list{max-width:520px;margin:0 auto;gap:0}
 body.long .av{aspect-ratio:var(--h)/var(--w);max-height:none;container-type:size;border-radius:0}
 body.long .av video{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 body.long .av.nolong{display:none}
-@media(max-width:600px){.list{padding:0 0 40px;gap:8px}.av{border-radius:0}header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
+@media(max-width:600px){header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
 </style></head><body>
 <header><a class="name" href="../">MITCHELL EDWARDS</a><span class="tog"><button id="vert">VERT</button><button id="long">LONG</button><button id="save">SAVE OFFLINE</button></span></header>
 <div class="list">
