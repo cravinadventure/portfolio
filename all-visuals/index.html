@@ -8,81 +8,114 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Helvetica,Arial,sans-serif}
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)}
-header a{color:#fff;text-decoration:none}.name{font-weight:900;letter-spacing:.12em;font-size:15px}.back{font-size:13px;letter-spacing:.14em;color:#aaa}
+header *{white-space:nowrap}header a{color:#fff;text-decoration:none}
+.name{font-weight:900;letter-spacing:.12em;font-size:15px}
+.tog{display:flex;gap:16px;align-items:center}
+.tog button{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.14em;color:#777}
+.tog button.on{color:#fff}#save{color:#aaa;margin-left:6px}
 .list{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:8px 12px 60px}
-.av{max-height:92vh;background:#000;overflow:hidden;border-radius:4px}
+.av{aspect-ratio:var(--w)/var(--h);max-height:92vh;background:#000;overflow:hidden;border-radius:4px;position:relative}
 .av video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-@media(max-width:600px){.list{padding:0 0 40px;gap:8px}.av{border-radius:0}header{padding:14px 16px}}
-.tog{display:flex;gap:14px;align-items:center}.back{color:#777}.back.on{color:#fff}#save{color:#aaa;font-size:13px;letter-spacing:.14em;margin-left:6px}
-header *{white-space:nowrap}@media(max-width:600px){.name{font-size:12px!important;letter-spacing:.08em!important}.tog{gap:11px}.back,#save{font-size:11px!important;letter-spacing:.1em!important}}
+body.long .list{max-width:520px;gap:0;padding-top:0}
+body.long .av{aspect-ratio:var(--h)/var(--w);max-height:none;container-type:size;border-radius:0}
+body.long .av video{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
+body.long .av.nolong{display:none}
+@media(max-width:600px){.list{padding:0 0 40px;gap:8px}.av{border-radius:0}header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
 </style></head><body>
-<header><a class="name" href="../">MITCHELL EDWARDS</a><span class="tog"><a class="back on" href="./">VERT</a><a class="back" href="sideways/">LONG</a><button id="save" class="back" style="background:none;border:0;cursor:pointer;font:inherit;padding:0">SAVE OFFLINE</button></span></header>
+<header><a class="name" href="../">MITCHELL EDWARDS</a><span class="tog"><button id="vert">VERT</button><button id="long">LONG</button><button id="save">SAVE OFFLINE</button></span></header>
 <div class="list">
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/lighting_gothic_v15.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/skull_tunnel.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_07.mp4"></video></div>
-<div class="av" style="aspect-ratio:1280/720"><video loop muted playsinline preload="none" data-src="../assets/all/psychedelic_hand.mp4"></video></div>
-<div class="av" style="aspect-ratio:800/450"><video loop muted playsinline preload="none" data-src="../assets/all/camilla_logo_loop.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/macdizzy_background.mp4"></video></div>
-<div class="av" style="aspect-ratio:720/406"><video loop muted playsinline preload="none" data-src="../assets/all/lance_dogs_red_strobe.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/506"><video loop muted playsinline preload="none" data-src="../assets/all/vo_anim_lines_diffspeeds.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_headphones.mp4"></video></div>
-<div class="av" style="aspect-ratio:720/406"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_logo_0.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_15.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_09.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_background_2.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/benson_logo_paper_black.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/jakejordan_neon_red.mp4"></video></div>
-<div class="av" style="aspect-ratio:720/406"><video loop muted playsinline preload="none" data-src="../assets/all/lance_full.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/cw_36_slit_scan_3d_wave_brand_echo.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/macdizzy_logo.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/seadrvnk_final.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/viu_logo_strobe.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_chrome.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_13.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/cw_48_3d_drum_bw.mp4"></video></div>
-<div class="av" style="aspect-ratio:720/406"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_background_3.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/saat_extreme.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/aaron_logo_2.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/vo_anim_ripple.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/cw_57_logo_lines_comet_trace_white.mp4"></video></div>
-<div class="av" style="aspect-ratio:540/960"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_dither.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_16.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_kaleidoscope.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_17.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_firerain.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_logo_grid.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_21.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_logo_lines.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_logo_walk.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_pixel_faces.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_rings.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_scroll.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_stainless.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_strobe.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_telekinesis.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_06.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_cherries_1.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_cherries_2.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_lips.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_glitter.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_boots_1.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_14.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_20.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_11.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/priority_drive_logo.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/slky_logo_3d.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/vo_rgb_face_high.mp4"></video></div>
-<div class="av" style="aspect-ratio:960/596"><video loop muted playsinline preload="none" data-src="../assets/all/vo_rgb_walkzoom_high.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/lighting_gothic_v15.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/skull_tunnel.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_07.mp4"></video></div>
+<div class="av" style="--w:1280;--h:720"><video loop muted playsinline preload="none" data-src="../assets/all/psychedelic_hand.mp4"></video></div>
+<div class="av" style="--w:800;--h:450"><video loop muted playsinline preload="none" data-src="../assets/all/camilla_logo_loop.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/macdizzy_background.mp4"></video></div>
+<div class="av" style="--w:720;--h:406"><video loop muted playsinline preload="none" data-src="../assets/all/lance_dogs_red_strobe.mp4"></video></div>
+<div class="av" style="--w:960;--h:506"><video loop muted playsinline preload="none" data-src="../assets/all/vo_anim_lines_diffspeeds.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_headphones.mp4"></video></div>
+<div class="av" style="--w:720;--h:406"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_logo_0.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_15.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_16_tunnel_color.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_09.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_18_text_tube_twist_color.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_background_2.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_15_tunnel.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/benson_logo_paper_black.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_50_sine_rows_extrude_infinite.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/jakejordan_neon_red.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_73_box_tunnel_twist.mp4"></video></div>
+<div class="av" style="--w:720;--h:406"><video loop muted playsinline preload="none" data-src="../assets/all/lance_full.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_55_warp_twist_color.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/macdizzy_logo.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_61_contour_twist_color.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/seadrvnk_final.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_45_smear_extrude_infinite.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/viu_logo_strobe.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_22_ridges_spin_full.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_chrome.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_70_lanes_twist_melt_color.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_13.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_76_lines_counter_spirals.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/cw_48_3d_drum_bw.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_57_contour_flow.mp4"></video></div>
+<div class="av" style="--w:720;--h:406"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_background_3.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_31_word_floor_sky.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/saat_extreme.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_01_relief_twist.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/aaron_logo_2.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_72_lines_liquid.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/vo_anim_ripple.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_54_moire_reveal.mp4"></video></div>
+<div class="av nolong" style="--w:540;--h:960"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_dither.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_21_ridges_gradient.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_16.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_69_lanes_twist_melt.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_kaleidoscope.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_06_relief_melt.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_17.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_64_contour_montserrat_bw_white_middle.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/viggy_firerain.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_09_card_flip_wall.mp4"></video></div>
+<div class="av" style="--w:960;--h:548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_logo_grid.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_04_relief_giant_fast.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_21.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_71_lanes_vertical.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_logo_walk.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_12_card_flip_montserrat.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_pixel_faces.mp4"></video></div>
+<div class="av" style="--w:960;--h:480"><video loop muted playsinline preload="none" data-src="../assets/all/v6_cw_05_relief_font_montserrat.mp4"></video></div>
+<div class="av" style="--w:960;--h:548"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_rings.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_strobe.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/twinem_telekinesis.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_06.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_cherries_1.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_cherries_2.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_lips.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_glitter.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/hggh_boots_1.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_14.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_20.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/anim_11.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/priority_drive_logo.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/slky_logo_3d.mp4"></video></div>
+<div class="av" style="--w:960;--h:540"><video loop muted playsinline preload="none" data-src="../assets/all/vo_rgb_face_high.mp4"></video></div>
+<div class="av" style="--w:960;--h:596"><video loop muted playsinline preload="none" data-src="../assets/all/vo_rgb_walkzoom_high.mp4"></video></div>
 </div>
 <script>
-(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'300px 0px'});document.querySelectorAll('.av video').forEach(v=>io.observe(v))})();
-</script>
-<script>
-(()=>{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js');
-const b=document.getElementById('save'),list=[...[...document.querySelectorAll('.tog a')].map(a=>new URL(a.getAttribute('href'),location.href).pathname),...[...document.querySelectorAll('.av video')].map(v=>new URL(v.dataset.src,location.href).pathname)];
+(()=>{
+const vids=[...document.querySelectorAll('.av video')],bv=document.getElementById('vert'),bl=document.getElementById('long');
+function mode(m){document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');localStorage.setItem('avmode',m);history.replaceState(null,'',m==='long'?'#long':location.pathname)}
+bv.onclick=()=>mode('vert');bl.onclick=()=>{const y=scrollY/document.body.scrollHeight;mode('long');scrollTo(0,y*document.body.scrollHeight)};
+bv.onclick=(f=>()=>{const y=scrollY/document.body.scrollHeight;f();scrollTo(0,y*document.body.scrollHeight)})(()=>mode('vert'));
+mode(location.hash==='#long'||(!location.hash&&localStorage.getItem('avmode')==='long')?'long':'vert');
+// load and start each video about two screens before it scrolls in
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.preload='auto';v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200% 0px'});
+vids.forEach(v=>io.observe(v));
+if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js');
+const b=document.getElementById('save'),list=[location.pathname,...vids.map(v=>new URL(v.dataset.src,location.href).pathname)];
 caches.open('allvis-v1').then(async c=>{let n=0;for(const u of list)if(await c.match(u))n++;if(n===list.length)b.textContent='SAVED ✓'});
 b.onclick=async()=>{const c=await caches.open('allvis-v1');let n=0;for(const u of list){if(!(await c.match(u))){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(e){}}n++;b.textContent='SAVING '+Math.round(n*100/list.length)+'%'}
-let ok=0;for(const u of list)if(await c.match(u))ok++;b.textContent=ok===list.length?'SAVED ✓':'SAVED '+ok+'/'+list.length+', TAP AGAIN'}})();
+let ok=0;for(const u of list)if(await c.match(u))ok++;b.textContent=ok===list.length?'SAVED ✓':'SAVED '+ok+'/'+list.length+', TAP AGAIN'};
+})();
 </script>
 </body></html>
