@@ -10,9 +10,9 @@ async function ranged(req,res){
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
   e.respondWith((async()=>{
-    const c=await caches.open(C),key=u.pathname,hit=await c.match(key);
-    if(hit)return u.pathname.endsWith('.mp4')?ranged(e.request,hit):hit;
-    try{const res=await fetch(e.request);if(!u.pathname.endsWith('.mp4')&&res.ok)c.put(key,res.clone());return res}
-    catch(err){const p=await c.match(u.pathname.replace(/[^/]*$/,''));if(p)return p;throw err}
+    const c=await caches.open(C),key=u.pathname;
+    if(key.endsWith('.mp4')){const hit=await c.match(key);if(hit)return ranged(e.request,hit);return fetch(e.request)}
+    try{const res=await fetch(e.request);if(res.ok)c.put(key,res.clone());return res}
+    catch(err){const hit=await c.match(key)||await c.match(key.replace(/[^/]*$/,''));if(hit)return hit;throw err}
   })());
 });
