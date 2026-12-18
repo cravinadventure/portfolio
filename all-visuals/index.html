@@ -20,9 +20,11 @@ body.long .list{max-width:520px;margin:0 auto;gap:0}
 body.long .av{aspect-ratio:var(--h)/var(--w);max-height:none;container-type:size;border-radius:0}
 body.long .av video{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 body.long .av.nolong{display:none}
-@media(max-width:600px){html:has(body.long){scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,48px)}
+@media(max-width:600px){html:has(body.long){scroll-snap-type:y mandatory}
+body.long header{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none}
 body.long .list{max-width:none;padding:0}
-body.long .av{aspect-ratio:auto;height:calc(100svh - var(--hh,48px));scroll-snap-align:start;scroll-snap-stop:always}}
+body.long .av{aspect-ratio:auto;height:100svh;scroll-snap-align:center}
+body.long .av video{opacity:var(--o,1);will-change:opacity}}
 
 @media(max-width:600px){header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
 </style></head><body>
@@ -107,12 +109,19 @@ body.long .av{aspect-ratio:auto;height:calc(100svh - var(--hh,48px));scroll-snap
 <script>
 (()=>{
 const vids=[...document.querySelectorAll('.av video')],bv=document.getElementById('vert'),bl=document.getElementById('long');
-function mode(m){document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');localStorage.setItem('avmode',m);history.replaceState(null,'',m==='long'?'#long':location.pathname)}
+function mode(m){setTimeout(()=>typeof fade==='function'&&fade(),50);document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');localStorage.setItem('avmode',m);history.replaceState(null,'',m==='long'?'#long':location.pathname)}
 bv.onclick=()=>mode('vert');bl.onclick=()=>{const y=scrollY/document.body.scrollHeight;mode('long');scrollTo(0,y*document.body.scrollHeight)};
 bv.onclick=(f=>()=>{const y=scrollY/document.body.scrollHeight;f();scrollTo(0,y*document.body.scrollHeight)})(()=>mode('vert'));
 const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
 mode(location.hash==='#long'||(!location.hash&&localStorage.getItem('avmode')==='long')?'long':'vert');
 // load and start each video about two screens before it scrolls in
+
+// LONG on phones: fade each video to black as it leaves the middle and the next one in
+const tiles=[...document.querySelectorAll('.av')];let raf=0;
+function fade(){raf=0;const on=document.body.classList.contains('long')&&innerWidth<=600,mid=innerHeight/2;
+for(const t of tiles){if(!on){t.style.removeProperty('--o');continue}const r=t.getBoundingClientRect();if(r.bottom<-innerHeight||r.top>2*innerHeight)continue;
+const d=Math.abs(r.top+r.height/2-mid)/r.height;t.style.setProperty('--o',Math.max(0,Math.min(1,1-2.2*d)).toFixed(3))}}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(fade)},{passive:true});addEventListener('resize',fade);
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.preload='auto';v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200% 0px'});
 vids.forEach(v=>io.observe(v));
 if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js');
