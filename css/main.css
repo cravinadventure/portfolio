@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--line);padding:34px 28px;text-align:center;colo
   .grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .skill{grid-template-columns:1fr;gap:6px}
-  .nav .links{display:none}
+  .nav .links{display:flex}.nav .links a:not(.allv){display:none}.nav .links a.allv{color:var(--paper)}
   section{padding:80px 6vw}
   .skill{padding:22px 0}
   .skill b{font-size:13px}
