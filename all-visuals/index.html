@@ -28,6 +28,7 @@ body.long .av video{opacity:var(--o,1);will-change:opacity}}
 .tog button{outline:none;-webkit-tap-highlight-color:transparent}.tog button:focus,.tog button:focus-visible{outline:none;box-shadow:none}
 
 @media(max-width:600px){header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
+@media(min-width:601px){#long,#save{display:none}} /* Mitch 2026-12-17: LONG and SAVE OFFLINE are phone only, VERT is the default everywhere */
 </style></head><body>
 <header><a class="name" href="../">MITCHELL EDWARDS</a><span class="tog"><button id="vert">VERT</button><button id="long">LONG</button><button id="save">SAVE OFFLINE</button></span></header>
 <div class="list">
@@ -110,13 +111,15 @@ body.long .av video{opacity:var(--o,1);will-change:opacity}}
 <script>
 (()=>{
 const vids=[...document.querySelectorAll('.av video')],bv=document.getElementById('vert'),bl=document.getElementById('long');
-function mode(m){setTimeout(()=>typeof fade==='function'&&fade(),50);document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');localStorage.setItem('avmode',m);history.replaceState(null,'',m==='long'?'#long':location.pathname)}
+function mode(m){setTimeout(()=>typeof fade==='function'&&fade(),50);document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');history.replaceState(null,'',m==='long'?'#long':location.pathname)}
 const cur=()=>{const m=innerHeight/2;let best=null,bd=1e9;for(const t of document.querySelectorAll('.av')){const r=t.getBoundingClientRect();if(!r.height)continue;const d=Math.abs(r.top+r.height/2-m);if(d<bd){bd=d;best=t}}return best};
 const sw=m=>{const t=cur();mode(m);if(t&&t.offsetHeight)requestAnimationFrame(()=>{t.scrollIntoView({block:'center'});watch();fade()})};
 bv.onclick=()=>{sw('vert');bv.blur()};bl.onclick=()=>{sw('long');bl.blur()};
 
 const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
-mode(location.hash==='#long'||(!location.hash&&localStorage.getItem('avmode')==='long')?'long':'vert');
+const phone=()=>innerWidth<=600;
+mode(location.hash==='#long'&&phone()?'long':'vert');
+addEventListener('resize',()=>{if(!phone()&&document.body.classList.contains('long'))sw('vert')});
 // load and start each video about two screens before it scrolls in
 
 // LONG on phones: fade each video to black as it leaves the middle and the next one in
