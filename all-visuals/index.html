@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Visuals">
 <title>All visuals - Mitchell Edwards</title>
 <meta property="og:title" content="All visuals - Mitchell Edwards">
 <meta property="og:image" content="https://cravinadventure.github.io/portfolio/assets/og_share.jpg">
@@ -13,7 +14,7 @@ header a{color:#fff;text-decoration:none}.name{font-weight:900;letter-spacing:.1
 .av video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 @media(max-width:600px){.list{padding:0 0 40px;gap:8px}.av{border-radius:0}header{padding:14px 16px}}
 </style></head><body>
-<header><a class="name" href="../">MITCHELL EDWARDS</a><a class="back" href="../">BACK</a></header>
+<header><a class="name" href="../">MITCHELL EDWARDS</a><span><button id="save" class="back" style="background:none;border:0;cursor:pointer;margin-right:16px">SAVE OFFLINE</button><a class="back" href="../">BACK</a></span></header>
 <div class="list">
 <div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/lighting_gothic_v15.mp4"></video></div>
 <div class="av" style="aspect-ratio:960/540"><video loop muted playsinline preload="none" data-src="../assets/all/skull_skull.mp4"></video></div>
@@ -101,5 +102,12 @@ header a{color:#fff;text-decoration:none}.name{font-weight:900;letter-spacing:.1
 </div>
 <script>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'300px 0px'});document.querySelectorAll('.av video').forEach(v=>io.observe(v))})();
+</script>
+<script>
+(()=>{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js');
+const b=document.getElementById('save'),list=[location.pathname,...[...document.querySelectorAll('.av video')].map(v=>new URL(v.dataset.src,location.href).pathname)];
+caches.open('allvis-v1').then(async c=>{let n=0;for(const u of list)if(await c.match(u))n++;if(n===list.length)b.textContent='SAVED ✓'});
+b.onclick=async()=>{const c=await caches.open('allvis-v1');let n=0;for(const u of list){if(!(await c.match(u))){try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(e){}}n++;b.textContent='SAVING '+Math.round(n*100/list.length)+'%'}
+let ok=0;for(const u of list)if(await c.match(u))ok++;b.textContent=ok===list.length?'SAVED ✓':'SAVED '+ok+'/'+list.length+', TAP AGAIN'}})();
 </script>
 </body></html>
