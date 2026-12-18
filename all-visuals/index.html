@@ -20,6 +20,10 @@ body.long .list{max-width:520px;margin:0 auto;gap:0}
 body.long .av{aspect-ratio:var(--h)/var(--w);max-height:none;container-type:size;border-radius:0}
 body.long .av video{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 body.long .av.nolong{display:none}
+@media(max-width:600px){html:has(body.long){scroll-snap-type:y mandatory;scroll-padding-top:var(--hh,48px)}
+body.long .list{max-width:none;padding:0}
+body.long .av{aspect-ratio:auto;height:calc(100svh - var(--hh,48px));scroll-snap-align:start;scroll-snap-stop:always}}
+
 @media(max-width:600px){header{padding:14px 16px}.name{font-size:12px;letter-spacing:.08em}.tog{gap:11px}.tog button{font-size:11px;letter-spacing:.1em}}
 </style></head><body>
 <header><a class="name" href="../">MITCHELL EDWARDS</a><span class="tog"><button id="vert">VERT</button><button id="long">LONG</button><button id="save">SAVE OFFLINE</button></span></header>
@@ -106,6 +110,7 @@ const vids=[...document.querySelectorAll('.av video')],bv=document.getElementByI
 function mode(m){document.body.classList.toggle('long',m==='long');bv.classList.toggle('on',m!=='long');bl.classList.toggle('on',m==='long');localStorage.setItem('avmode',m);history.replaceState(null,'',m==='long'?'#long':location.pathname)}
 bv.onclick=()=>mode('vert');bl.onclick=()=>{const y=scrollY/document.body.scrollHeight;mode('long');scrollTo(0,y*document.body.scrollHeight)};
 bv.onclick=(f=>()=>{const y=scrollY/document.body.scrollHeight;f();scrollTo(0,y*document.body.scrollHeight)})(()=>mode('vert'));
+const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');hh();addEventListener('resize',hh);
 mode(location.hash==='#long'||(!location.hash&&localStorage.getItem('avmode')==='long')?'long':'vert');
 // load and start each video about two screens before it scrolls in
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.preload='auto';v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200% 0px'});
